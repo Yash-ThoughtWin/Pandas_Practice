@@ -79,9 +79,11 @@ data = {
 }
 dfd = pd.DataFrame(data)
 
+# Q.4.1) Convert 
 result = dfd.melt(id_vars="Emp_ID", var_name="Month", value_name="Sales")
 print(result)
 
+# Q.4.2) Find Highest Sales Month
 result['total_sales_per_month'] = result.groupby('Month')['Sales'].transform('sum')
 
 print(result.sort_values(by='total_sales_per_month').tail(1))
